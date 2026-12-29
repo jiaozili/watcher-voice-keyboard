@@ -1,0 +1,200 @@
+{
+  "dependencies": [
+    "platforms/esp-idf/components/codecraft_config"
+  ],
+  "device": "sensecap-watcher",
+  "example_dependencies": {
+    "mic_level": [
+      "devices/sensecap-watcher/targets/examples/mic_level/dependencies.lock",
+      "devices/sensecap-watcher/targets/examples/mic_level/main/idf_component.yml"
+    ]
+  },
+  "example_inputs": {
+    "mic_level": [
+      "devices/sensecap-watcher/targets/examples/mic_level",
+      "devices/sensecap-watcher/targets/bsp/include/bsp_audio.h",
+      "devices/sensecap-watcher/targets/bsp/include/bsp_io_expander.h",
+      "devices/sensecap-watcher/targets/bsp/src/bsp_audio.c",
+      "devices/sensecap-watcher/targets/bsp/src/bsp_io_expander.c"
+    ]
+  },
+  "examples": [
+    "mic_level"
+  ],
+  "firmware": {
+    "config_transport": "uart-console",
+    "flash_baud_rate": 3000000,
+    "formats": [
+      "bin"
+    ],
+    "purpose": "factory",
+    "security": "unsigned-unencrypted"
+  },
+  "id": "esp-idf/sensecap-watcher",
+  "inputs": [
+    "devices/sensecap-watcher/targets/bsp/CMakeLists.txt",
+    "devices/sensecap-watcher/targets/bsp/idf_component.yml",
+    "devices/sensecap-watcher/targets/bsp/include/bsp_pins.h",
+    "devices/sensecap-watcher/targets/README.md",
+    "devices/sensecap-watcher/targets/README.zh_CN.md"
+  ],
+  "interfaces": [
+    {
+      "configuration": {
+        "channels": {
+          "description": "PCM channels",
+          "maximum": 32,
+          "minimum": 0,
+          "source": {
+            "assertion": "#define BSP_AUDIO_CHANNELS    1",
+            "path": "devices/sensecap-watcher/targets/bsp/include/bsp_audio.h"
+          },
+          "status": "known",
+          "type": "integer",
+          "unit": "channel",
+          "value": 1
+        },
+        "sample_bits": {
+          "description": "PCM container width",
+          "maximum": 64,
+          "minimum": 0,
+          "source": {
+            "assertion": "#define BSP_AUDIO_SAMPLE_BITS 16",
+            "path": "devices/sensecap-watcher/targets/bsp/include/bsp_audio.h"
+          },
+          "status": "known",
+          "type": "integer",
+          "unit": "bit",
+          "value": 16
+        },
+        "sample_rate_hz": {
+          "description": "PCM sample rate",
+          "minimum": 0,
+          "source": {
+            "assertion": "#define BSP_AUDIO_SAMPLE_RATE 16000",
+            "path": "devices/sensecap-watcher/targets/bsp/include/bsp_audio.h"
+          },
+          "status": "known",
+          "type": "integer",
+          "unit": "Hz",
+          "value": 16000
+        }
+      },
+      "example_implementation": {
+        "mic_level": [
+          "devices/sensecap-watcher/targets/bsp/include/bsp_audio.h"
+        ]
+      },
+      "id": "audio",
+      "implementation": [],
+      "limitations": [
+        "Physical behavior and resource bounds require device evidence. See the Device reference for hardware prerequisites and the supported interface scope."
+      ],
+      "operations": {
+        "capture": {
+          "reason": "Initialize BSP audio, obtain the matching native codec handle and use esp_codec_dev_read.",
+          "source": "devices/sensecap-watcher/targets/bsp/include/bsp_audio.h",
+          "supported": true,
+          "symbol": "esp_codec_dev_read"
+        },
+        "playback": {
+          "reason": "Initialize BSP audio, obtain the matching native codec handle and use esp_codec_dev_write.",
+          "source": "devices/sensecap-watcher/targets/bsp/include/bsp_audio.h",
+          "supported": true,
+          "symbol": "esp_codec_dev_write"
+        },
+        "tone": {
+          "reason": "No native implementation for this semantic operation is registered.",
+          "supported": false
+        }
+      },
+      "resources": {
+        "peak_memory_bytes": {
+          "description": "Upper bound on peak implementation working memory; unknown without measurement",
+          "minimum": 0,
+          "reason": "No source-backed bound or measurement is registered; do not infer a default.",
+          "status": "unknown",
+          "type": "integer",
+          "unit": "byte",
+          "value": null
+        },
+        "persistent_storage_bytes": {
+          "description": "Upper bound on implementation persistent storage footprint",
+          "minimum": 0,
+          "reason": "No source-backed bound or measurement is registered; do not infer a default.",
+          "status": "unknown",
+          "type": "integer",
+          "unit": "byte",
+          "value": null
+        }
+      }
+    },
+    {
+      "configuration": {
+        "line_count": {
+          "description": "Addressable native lines",
+          "minimum": 0,
+          "reason": "No source-backed bound or measurement is registered; do not infer a default.",
+          "status": "unknown",
+          "type": "integer",
+          "unit": "count",
+          "value": null
+        }
+      },
+      "example_implementation": {
+        "mic_level": [
+          "devices/sensecap-watcher/targets/bsp/include/bsp_io_expander.h"
+        ]
+      },
+      "id": "gpio",
+      "implementation": [],
+      "limitations": [
+        "Physical behavior and resource bounds require device evidence. See the Device reference for hardware prerequisites and the supported interface scope."
+      ],
+      "operations": {
+        "read": {
+          "reason": "Native API semantics and lifetime are defined in the cited implementation.",
+          "source": "devices/sensecap-watcher/targets/bsp/include/bsp_io_expander.h",
+          "supported": true,
+          "symbol": "bsp_io_expander_get_level"
+        },
+        "write": {
+          "reason": "Native API semantics and lifetime are defined in the cited implementation.",
+          "source": "devices/sensecap-watcher/targets/bsp/include/bsp_io_expander.h",
+          "supported": true,
+          "symbol": "bsp_io_expander_set_level"
+        }
+      },
+      "resources": {
+        "peak_memory_bytes": {
+          "description": "Upper bound on peak implementation working memory; unknown without measurement",
+          "minimum": 0,
+          "reason": "No source-backed bound or measurement is registered; do not infer a default.",
+          "status": "unknown",
+          "type": "integer",
+          "unit": "byte",
+          "value": null
+        },
+        "persistent_storage_bytes": {
+          "description": "Upper bound on implementation persistent storage footprint",
+          "minimum": 0,
+          "reason": "No source-backed bound or measurement is registered; do not infer a default.",
+          "status": "unknown",
+          "type": "integer",
+          "unit": "byte",
+          "value": null
+        }
+      }
+    }
+  ],
+  "path": "devices/sensecap-watcher/targets",
+  "platform": "esp-idf",
+  "schema_version": 3,
+  "toolchain": {
+    "name": "esp-idf",
+    "source": "devices/sensecap-watcher/targets/README.md",
+    "target": "esp32s3",
+    "version": "6.0.2"
+  },
+  "variants": {}
+}

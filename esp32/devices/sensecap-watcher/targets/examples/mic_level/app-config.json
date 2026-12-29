@@ -1,0 +1,12 @@
+{
+  "app_id":"sensecap-watcher.voicekeyboard",
+  "schema_version":1,
+  "precheck_fields":[
+    {"key":"wifi_ssid","name":"Wi-Fi SSID","type":"string","required":false,"max_bytes":32},
+    {"key":"wifi_password","name":"Wi-Fi password","type":"string","required":false,"secret":true,"max_bytes":63},
+    {"key":"api_origin","name":"Device API origin","type":"string","required":false,"max_bytes":96},
+    {"key":"device_eui","name":"Device EUI","type":"string","secret":true,"required":false,"max_bytes":16},
+    {"key":"device_key","name":"Device key","type":"string","secret":true,"required":false,"max_bytes":32},
+    {"key":"org_id","name":"Organization","type":"string","required":false,"max_bytes":80}
+  ]
+}

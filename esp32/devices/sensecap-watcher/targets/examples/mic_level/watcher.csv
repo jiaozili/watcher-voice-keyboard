@@ -1,0 +1,9 @@
+# ESP-IDF Partition Table
+# Name, Type, SubType, Offset, Size, Flags
+nvs,data,nvs,0x9000,200K,
+otadata,data,ota,0x3b000,8K,
+phy_init,data,phy,0x3d000,4K,
+storage,data,spiffs,0x3e000,2M,
+model,data,spiffs,0x23e000,300K,
+factory,app,factory,0x290000,4M,
+balls,data,64,0x690000,24M,

@@ -1,0 +1,15 @@
+*.exe
+*.bin
+*.log
+*.dat
+*.zip
+*.key
+*.pem
+.env*
+.sensecraft/
+.codecraft/
+__pycache__/
+build/
+managed_components/
+sdkconfig
+sdkconfig.old
